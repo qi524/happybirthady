@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>妈妈的生日惊喜 - 草稿版</title>
+    <style>
+
+        /* 1. 全局背景设置 */
+        body {
+            margin: 0;
+            padding: 0;
+            /* 设置为你指定的淡紫色 */
+            background-color: #fbe5ff; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* 2. 第一屏容器（透明底图片会浮在 body 的紫色上） */
+        .section-draft {
+            width: 100vw;
+            height: 100vh;
+            
+            /* 图片路径 */
+            background-image: url('images/draft_1.png');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            
+            /* 去掉之前的灰色背景，设为透明 */
+            background-color: transparent;
+            
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 3. 后续卡片（示例：第二屏） */
+        .section-second {
+            width: 100vw;
+            height: 100vh;
+            
+            background-image: url('images/draft_2.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            background-color: #eee;
+            margin: 0;
+        }
+
+        /* 4. 左下角小狗（尺寸随屏幕宽度变化） */
+        .dog-btn {
+            position: fixed;
+            bottom: 30px; /* 距离底部位置不变 */
+            left: 20px;   /* 距离左侧位置不变 */
+            
+            /* 关键修改：宽度占屏幕的 66% (约三分之二) */
+            width: 66vw;
+            /* 高度设为 auto 配合下面的 background-size 可以保持比例 */
+            /* 或者给一个跟宽度一样的比例值，例如 66vw */
+            height: 66vw; 
+            
+            background-image: url('images/dog_draft.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: left bottom; /* 让图片靠左下对齐 */
+            
+            background-color: transparent;
+            z-index: 100;
+            cursor: pointer;
+
+            /* 增加一个最大宽度限制，防止在电脑上显得过于巨大 */
+            max-width: 400px; 
+            max-height: 400px;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="section-draft"></div>
+
+    <div class="section-second"></div>
+
+    <div class="dog-btn" onclick="alert('测试：我是未来的互动小狗！')"></div>
+
+</body>
+</html>
